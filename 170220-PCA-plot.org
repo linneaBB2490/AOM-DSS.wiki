@@ -1,0 +1,12 @@
+#+BEGIN_EXAMPLE
+library("DESeq2")
+countdata <- read.table("counts.txt", header=FALSE, row.names=1)
+condition <- factor(c(rep("WT_untreated", 3), rep("WT_treated", 5), rep("KO_untreated", 2), rep("KO_treated", 4)))
+coldata <- data.frame(row.names=colnames(countdata), condition)
+dds <- DESeqDataSetFromMatrix(countData=countdata, colData=coldata, design=~condition)
+dds <- DESeq(dds)
+res <- results(dos)
+%rlog transformed values
+rld <- rlog(dds, blind=FALSE)
+plotPCA(rld, intgroup=c("condition"))
+#+END_EXAMPLE 
